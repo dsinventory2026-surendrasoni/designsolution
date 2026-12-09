@@ -1751,7 +1751,7 @@ function AboutPanel({ showToast }) {
             </div>
           </SectionCard>
         </div>
-      }
+      )}
     </div>
   );
 }
