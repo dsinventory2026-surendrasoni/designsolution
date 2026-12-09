@@ -125,7 +125,7 @@ export const siteConfig = {
     },
   ],
   socialLinks: {
-    instagram: "https://instagram.com/dsgroup_official",
+    instagram: "https://www.instagram.com/property_by_ds_group?bqrl=b2NhMWJuY3NoZ2x3",
     facebook: "https://facebook.com/dsgroupofcompanies",
     whatsapp: "https://wa.me/917743000070",
     twitter: "https://x.com/dsgroup_realty",

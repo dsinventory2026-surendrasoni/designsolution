@@ -181,7 +181,7 @@ export function getOrganizationSchema() {
         addressCountry: "IN",
       },
       sameAs: [
-        "https://instagram.com/dsgroup_official",
+        "https://www.instagram.com/property_by_ds_group?bqrl=b2NhMWJuY3NoZ2x3",
         "https://facebook.com/dsgroupofcompanies",
         "https://x.com/dsgroup_realty",
         "https://linkedin.com/company/ds-group-of-companies",

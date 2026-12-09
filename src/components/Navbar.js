@@ -8,6 +8,94 @@ import {
   Home, Building, Briefcase, UserCheck, Users, Sparkles,
 } from "lucide-react";
 
+const INSTAGRAM_FALLBACK_URL = "https://www.instagram.com/property_by_ds_group?bqrl=b2NhMWJuY3NoZ2x3";
+
+const InstagramLogo = ({ className = "w-4 h-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+  </svg>
+);
+
+const FacebookLogo = ({ className = "w-4 h-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M13.5 22v-8.25h2.77l.415-3.22H13.5V8.473c0-.932.259-1.568 1.595-1.568h1.705V4.025A22.77 22.77 0 0 0 14.316 3.9c-2.457 0-4.14 1.5-4.14 4.254v2.376H7.39v3.22h2.786V22h3.324z"/>
+  </svg>
+);
+
+const YouTubeLogo = ({ className = "w-4 h-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+  </svg>
+);
+
+const WhatsAppLogo = ({ className = "w-4 h-4" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391s.406 0 .578.016c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.141.703-.078.188-.219.813-.938 1.031-1.266.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+  </svg>
+);
+
+function getNavbarSocialItems(siteConfig) {
+  const rawInsta = siteConfig?.socialLinks?.instagram;
+  const instagramUrl =
+    rawInsta && !rawInsta.includes("dsgroup_official")
+      ? rawInsta
+      : INSTAGRAM_FALLBACK_URL;
+
+  return [
+    {
+      name: "Instagram",
+      href: instagramUrl,
+      bg: "bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]",
+      title: "Follow us on Instagram",
+      Icon: InstagramLogo,
+    },
+    {
+      name: "Facebook",
+      href: siteConfig?.socialLinks?.facebook || "https://facebook.com/dsgroupofcompanies",
+      bg: "bg-[#1877F2] hover:bg-[#166FE5]",
+      title: "Follow us on Facebook",
+      Icon: FacebookLogo,
+    },
+    {
+      name: "YouTube",
+      href: siteConfig?.socialLinks?.youtube || "https://www.youtube.com/@DSGROUPOFCOMPANIES-w2c",
+      bg: "bg-[#FF0000] hover:bg-[#E60000]",
+      title: "Subscribe on YouTube",
+      Icon: YouTubeLogo,
+    },
+    {
+      name: "WhatsApp",
+      href: siteConfig?.contact?.whatsappLink || siteConfig?.socialLinks?.whatsapp || "https://wa.me/917743000070",
+      bg: "bg-[#25D366] hover:bg-[#20BD5A]",
+      title: "Chat on WhatsApp",
+      Icon: WhatsAppLogo,
+    },
+  ];
+}
+
+function SocialCircleLinks({ items, label, containerClassName, linkClassName, iconClassName }) {
+  return (
+    <div className={containerClassName} aria-label={label}>
+      {items.map((item) => {
+        const Icon = item.Icon;
+        return (
+          <a
+            key={item.name}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={item.title}
+            aria-label={item.name}
+            className={`rounded-full ${item.bg} text-white flex items-center justify-center border border-white/15 transition-all duration-200 hover:scale-110 active:scale-95 ${linkClassName}`}
+          >
+            <Icon className={iconClassName} />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
 const projectsDropdown = [
   {
     name: "Residential",
@@ -123,6 +211,8 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
     aboutDropdownTimer.current = setTimeout(() => setIsAboutOpen(false), 150);
   };
 
+  const socialItems = getNavbarSocialItems(siteConfig);
+
   const otherNavLinks = [
     { name: "Valuable Properties", href: "/valuable-properties", isCategory: false },
     { name: "Services", href: "/#services", isCategory: false },
@@ -151,25 +241,25 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
             : "bg-[#111827]/85 backdrop-blur-md py-3.5 border-b border-slate-800/40"
           }`}
       >
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between w-full">
+        <div className="w-full px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between w-full gap-2">
 
             {/* FAR LEFT: Official DS Group Logo */}
             <a
               href="/#hero"
-              className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none"
+              className="flex items-center gap-1.5 sm:gap-3 group focus:outline-none shrink-0"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <img
                 src={siteConfig.brand.logoUrl}
                 alt="DS Group of Companies - Real Estate Sector 85 Gurgaon"
-                className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-xl"
+                className="h-9 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-xl"
               />
               <div className="flex flex-col leading-none">
-                <span className="text-sm sm:text-base md:text-lg font-extrabold tracking-tight text-white font-outfit">
+                <span className="text-xs sm:text-base md:text-lg font-extrabold tracking-tight text-white font-outfit">
                   DS GROUP
                 </span>
-                <span className="text-[9px] tracking-[0.2em] uppercase text-(--champagne)">
+                <span className="text-[8px] sm:text-[9px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-(--champagne)">
                   OF COMPANIES
                 </span>
               </div>
@@ -412,33 +502,38 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
               })}
             </nav>
 
-            {/* FAR RIGHT (DESKTOP): Contact Actions (WhatsApp & Enquire) */}
-            <div className="hidden lg:flex items-center gap-2 sm:gap-3 shrink-0">
-              <a
-                href={siteConfig.contact.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 hover:bg-emerald-500/20 transition-all shadow-sm"
-                aria-label="Chat on WhatsApp"
-              >
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>WhatsApp</span>
-              </a>
+            {/* FAR RIGHT (DESKTOP): Circular Social Logos + Enquire Button */}
+            <div className="hidden lg:flex items-center gap-3.5 shrink-0">
+              <SocialCircleLinks
+                items={socialItems}
+                label="Social Media Links"
+                containerClassName="flex items-center gap-2.5"
+                linkClassName="w-8 h-8 shadow-md"
+                iconClassName="w-4 h-4"
+              />
 
               <button
                 onClick={onOpenContactModal}
-                className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:scale-105 active:scale-95 shadow-md flex items-center gap-1.5"
+                className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:scale-105 active:scale-95 shadow-md flex items-center gap-1.5 cursor-pointer"
                 style={{
                   background: "#FF7900",
                 }}
               >
-                <span>Enquire</span>
+                <span>Enquire Now</span>
                 <ChevronRight className="w-3 h-3 text-white" />
               </button>
             </div>
 
-            {/* FAR RIGHT (MOBILE / TABLET): Hamburger Menu Button */}
-            <div className="flex lg:hidden items-center shrink-0">
+            {/* FAR RIGHT (MOBILE / TABLET): Circular Social Logos + Hamburger Menu Button */}
+            <div className="flex lg:hidden items-center gap-2.5 sm:gap-3 shrink-0">
+              <SocialCircleLinks
+                items={socialItems}
+                label="Mobile Social Media Links"
+                containerClassName="flex items-center gap-2 sm:gap-2.5"
+                linkClassName="w-7 h-7 sm:w-8 sm:h-8 shadow-sm"
+                iconClassName="w-3.5 h-3.5 sm:w-4 sm:h-4"
+              />
+
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="p-2 sm:p-2.5 rounded-xl transition-all duration-200 focus:outline-none flex items-center justify-center hover:bg-slate-800/80 active:scale-95 shadow-sm"
@@ -677,6 +772,14 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                 <PhoneCall className="w-4 h-4 text-(--champagne)" />
                 <span>Call: {siteConfig.contact.phonePrimary}</span>
               </a>
+
+              <SocialCircleLinks
+                items={socialItems}
+                label="Follow Us on Social Media"
+                containerClassName="pt-3 flex items-center justify-center gap-3"
+                linkClassName="w-10 h-10 shadow-lg"
+                iconClassName="w-5 h-5"
+              />
             </div>
           </div>
         </div>

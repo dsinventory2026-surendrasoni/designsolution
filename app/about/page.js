@@ -136,7 +136,7 @@ export default async function AboutPage() {
     telephone: contact.phonePrimary || "+91-77430-00070",
     email: contact.emailPrimary || "info@dsgroupofcompanies.in",
     sameAs: [
-      config?.socialLinks?.instagram || "https://instagram.com/dsgroup_official",
+      config?.socialLinks?.instagram || "https://www.instagram.com/property_by_ds_group?bqrl=b2NhMWJuY3NoZ2x3",
       config?.socialLinks?.facebook || "https://facebook.com/dsgroupofcompanies",
       config?.socialLinks?.linkedin || "https://linkedin.com/company/ds-group-of-companies",
       config?.socialLinks?.youtube || "https://www.youtube.com/@DSGROUPOFCOMPANIES-w2c",
