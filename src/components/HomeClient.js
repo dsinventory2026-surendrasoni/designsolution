@@ -7,14 +7,12 @@ import FeaturedPortfolio from "@/components/FeaturedPortfolio";
 import ServicesSection from "@/components/ServicesSection";
 import LocationSection from "@/components/LocationSection";
 import Footer from "@/components/Footer";
-import PropertyDetailsModal from "@/components/PropertyDetailsModal";
 import ContactModal from "@/components/ContactModal";
 import FloatingSocial from "@/components/FloatingSocial";
 import ValuablePropertyPopup from "@/components/ValuablePropertyPopup";
 
-export default function HomeClient({ siteConfigData, propertiesData }) {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedPropertyDetails, setSelectedPropertyDetails] = useState(null);
+export default function HomeClient({ siteConfigData }) {
+  const [activeCategory, setActiveCategory] = useState("Residential");
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [heroFilterState, setHeroFilterState] = useState(null);
 
@@ -27,10 +25,6 @@ export default function HomeClient({ siteConfigData, propertiesData }) {
     if (filters.category) {
       setActiveCategory(filters.category);
     }
-  };
-
-  const handleViewDetails = (property) => {
-    setSelectedPropertyDetails(property);
   };
 
   return (
@@ -47,7 +41,7 @@ export default function HomeClient({ siteConfigData, propertiesData }) {
       <ValuablePropertyPopup />
 
       {/* Main Content Sections */}
-      <main className="flex-grow">
+      <main className="grow">
         {/* Hero Section */}
         <Hero
           onFilterSearch={handleHeroFilterSearch}
@@ -58,11 +52,6 @@ export default function HomeClient({ siteConfigData, propertiesData }) {
 
         {/* Featured Portfolio Section */}
         <FeaturedPortfolio
-          activeCategory={activeCategory}
-          onSelectCategory={handleSelectCategory}
-          onViewDetails={handleViewDetails}
-          heroFilterState={heroFilterState}
-          propertiesData={propertiesData}
         />
 
         {/* Services Section */}
@@ -81,23 +70,12 @@ export default function HomeClient({ siteConfigData, propertiesData }) {
 
       {/* Multi-column Footer */}
       <Footer
-        onSelectCategory={handleSelectCategory}
         onOpenContactModal={() => setIsContactModalOpen(true)}
         siteConfig={siteConfigData}
-        propertiesData={propertiesData}
       />
 
       {/* Expandable Floating Social Toggle */}
       <FloatingSocial siteConfig={siteConfigData} />
-
-      {/* Property Details Modal */}
-      {selectedPropertyDetails && (
-        <PropertyDetailsModal
-          property={selectedPropertyDetails}
-          onClose={() => setSelectedPropertyDetails(null)}
-          onOpenContactModal={() => setIsContactModalOpen(true)}
-        />
-      )}
 
       {/* Site Visit / General Contact Modal */}
       <ContactModal

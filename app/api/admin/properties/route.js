@@ -7,11 +7,26 @@ import Property from "@/lib/models/Property";
 import { isAuthenticated } from "@/lib/auth";
 import { propertiesData as staticProps } from "@/data/propertiesData";
 
+const normalizePropertyCategory = (category) => {
+  if (category === "Commercial") return "Commercial";
+  if (category === "New Launches") return "New Launches";
+  return "Residential";
+};
+
 async function seedIfEmpty() {
   const count = await Property.countDocuments();
   if (count === 0) {
-    const propsToInsert = staticProps.map((p, idx) => ({ ...p, sortOrder: idx }));
+    const propsToInsert = staticProps.map((p, idx) => ({
+      ...p,
+      category: normalizePropertyCategory(p.category),
+      sortOrder: idx,
+    }));
     await Property.insertMany(propsToInsert);
+  } else {
+    await Property.updateMany(
+      { category: { $in: ["Plots", "Construction"] } },
+      { $set: { category: "Residential" } }
+    );
   }
 }
 
@@ -22,7 +37,8 @@ export async function GET(request) {
     await seedIfEmpty();
     const { searchParams } = new URL(request.url);
     const category = searchParams.get("category");
-    const query = category && category !== "All" ? { category } : {};
+    const normalizedCategory = category && category !== "All" ? normalizePropertyCategory(category) : null;
+    const query = normalizedCategory ? { category: normalizedCategory } : {};
     const properties = await Property.find(query).sort({ sortOrder: 1, createdAt: -1 });
     return NextResponse.json({ success: true, data: properties });
   } catch (error) {
@@ -50,6 +66,9 @@ export async function POST(request) {
       body.id = `${body.id}-${Date.now()}`;
     }
 
+    // Normalize category
+    body.category = normalizePropertyCategory(body.category);
+
     const property = await Property.create(body);
     return NextResponse.json({ success: true, data: property }, { status: 201 });
   } catch (error) {
@@ -67,6 +86,11 @@ export async function PUT(request) {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
     const body = await request.json();
+
+    // Normalize category
+    if (body.category) {
+      body.category = normalizePropertyCategory(body.category);
+    }
 
     const property = await Property.findOneAndUpdate(
       { id },

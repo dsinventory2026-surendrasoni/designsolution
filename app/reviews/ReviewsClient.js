@@ -24,7 +24,7 @@ export default function ReviewsClient({ siteConfig: propSiteConfig }) {
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#111827] selection:bg-[#FF7900] selection:text-white font-sans">
       <Navbar siteConfig={siteConfig} />
 
-      <main className="flex-grow pt-24 sm:pt-28 pb-16">
+      <main className="grow pt-24 sm:pt-28 pb-16">
         {/* ─── HERO HEADER SECTION ─── */}
         <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full pt-6 pb-12 text-center">
           {/* Subtle Glow Backdrop */}
@@ -107,13 +107,13 @@ export default function ReviewsClient({ siteConfig: propSiteConfig }) {
 
         {/* ─── TRUSTINDEX WIDGET CONTAINER ─── */}
         <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full mb-16">
-          <div className="relative rounded-3xl bg-white border border-[#E5E7EB] p-4 sm:p-8 shadow-sm min-h-[420px]">
+          <div className="relative rounded-3xl bg-white border border-[#E5E7EB] p-4 sm:p-8 shadow-sm min-h-105">
             <TrustindexWidget />
 
             {/* Direct fallback / info link */}
             <div className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>Reviews are aggregated live from our verified Google Business Profile.</span>
               </div>
               <a

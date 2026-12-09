@@ -205,7 +205,7 @@ export default function AboutUsClient({ siteConfig: propSiteConfig, initialActiv
           {/* Header Button */}
           <button
             onClick={() => toggleSection("company")}
-            className="w-full flex items-center justify-between p-6 sm:p-8 text-left transition-colors hover:bg-white/[0.02]"
+            className="w-full flex items-center justify-between p-6 sm:p-8 text-left transition-colors hover:bg-white/2"
             aria-expanded={openSections.company}
           >
             <div className="flex items-center gap-4 sm:gap-5">
@@ -301,19 +301,19 @@ export default function AboutUsClient({ siteConfig: propSiteConfig, initialActiv
                   <ShieldCheck className="w-4 h-4 text-emerald-400" /> Corporate Credentials & Statutory Registration
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="p-4 rounded-xl bg-white/2 border border-white/5">
                     <div className="text-[11px] text-slate-400 uppercase font-semibold">Corporate Identity (CIN)</div>
                     <div className="text-sm font-bold text-white mt-1 font-mono">{companyDetails.cinNumber || "U70109HR2014PTC053210"}</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="p-4 rounded-xl bg-white/2 border border-white/5">
                     <div className="text-[11px] text-slate-400 uppercase font-semibold">HRERA Registration</div>
                     <div className="text-sm font-bold text-orange-400 mt-1 font-mono">{companyDetails.reraRegistration || "HRERA-PKL-GGM-1234-2024"}</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="p-4 rounded-xl bg-white/2 border border-white/5">
                     <div className="text-[11px] text-slate-400 uppercase font-semibold">Corporate Headquarters</div>
                     <div className="text-sm font-bold text-white mt-1">{companyDetails.headquarters || "Sector 85, Gurugram"}</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="p-4 rounded-xl bg-white/2 border border-white/5">
                     <div className="text-[11px] text-slate-400 uppercase font-semibold">Established Year</div>
                     <div className="text-sm font-bold text-white mt-1">{companyDetails.establishedYear || 2008}</div>
                   </div>
@@ -362,7 +362,7 @@ export default function AboutUsClient({ siteConfig: propSiteConfig, initialActiv
               {companyDetails.highlights && companyDetails.highlights.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {companyDetails.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white/2 border border-white/5">
                       <CheckCircle2 className="w-5 h-5 text-orange-400 shrink-0 mt-0.5" />
                       <div>
                         <div className="text-sm font-bold text-white">{h.title}</div>
@@ -392,7 +392,7 @@ export default function AboutUsClient({ siteConfig: propSiteConfig, initialActiv
           {/* Header Button */}
           <button
             onClick={() => toggleSection("owner")}
-            className="w-full flex items-center justify-between p-6 sm:p-8 text-left transition-colors hover:bg-white/[0.02]"
+            className="w-full flex items-center justify-between p-6 sm:p-8 text-left transition-colors hover:bg-white/2"
             aria-expanded={openSections.owner}
           >
             <div className="flex items-center gap-4 sm:gap-5">
@@ -573,7 +573,7 @@ export default function AboutUsClient({ siteConfig: propSiteConfig, initialActiv
           {/* Header Button */}
           <button
             onClick={() => toggleSection("employees")}
-            className="w-full flex items-center justify-between p-6 sm:p-8 text-left transition-colors hover:bg-white/[0.02]"
+            className="w-full flex items-center justify-between p-6 sm:p-8 text-left transition-colors hover:bg-white/2"
             aria-expanded={openSections.employees}
           >
             <div className="flex items-center gap-4 sm:gap-5">

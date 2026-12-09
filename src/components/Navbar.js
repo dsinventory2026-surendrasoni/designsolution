@@ -5,41 +5,33 @@ import { useState, useEffect, useRef } from "react";
 import { siteConfig as staticSiteConfig } from "@/data/siteConfig";
 import {
   MessageSquare, PhoneCall, Menu, X, ChevronRight, ChevronDown,
-  Home, Building, Briefcase, MapPin, HardHat, UserCheck, Users,
+  Home, Building, Briefcase, UserCheck, Users, Sparkles,
 } from "lucide-react";
 
 const projectsDropdown = [
   {
     name: "Residential",
-    href: "/#portfolio",
+    href: "/properties/residential",
     category: "Residential",
     icon: Home,
-    desc: "Luxury 2/3/4 BHK flats & penthouses",
+    desc: "Luxury 2/3/4 BHK flats, penthouses & plots",
     tag: "High Demand",
   },
   {
     name: "Commercial",
-    href: "/#portfolio",
+    href: "/properties/commercial",
     category: "Commercial",
     icon: Briefcase,
     desc: "Grade-A corporate offices & retail",
     tag: "High ROI",
   },
   {
-    name: "Plots",
-    href: "/#portfolio",
-    category: "Plots",
-    icon: MapPin,
-    desc: "Approved freehold plot townships",
-    tag: "Clear Title",
-  },
-  {
-    name: "Construction",
-    href: "/#portfolio",
-    category: "Construction",
-    icon: HardHat,
-    desc: "Turnkey architectural construction",
-    tag: "Turnkey",
+    name: "New Launches",
+    href: "/properties/new-launches",
+    category: "New Launches",
+    icon: Sparkles,
+    desc: "Recently launched premium projects",
+    tag: "New",
   },
 ];
 
@@ -165,7 +157,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
             {/* FAR LEFT: Official DS Group Logo */}
             <a
               href="/#hero"
-              className="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0 focus:outline-none"
+              className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <img
@@ -177,7 +169,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                 <span className="text-sm sm:text-base md:text-lg font-extrabold tracking-tight text-white font-outfit">
                   DS GROUP
                 </span>
-                <span className="text-[7.5px] sm:text-[8.5px] md:text-[9px] tracking-[0.22em] font-semibold uppercase mt-0.5 sm:mt-1 text-[var(--champagne)]">
+                <span className="text-[9px] tracking-[0.2em] uppercase text-(--champagne)">
                   OF COMPANIES
                 </span>
               </div>
@@ -220,12 +212,12 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                 {/* Dropdown Panel - Ultra-Premium Luxury Glass & Card */}
                 {isProjectsOpen && (
                   <div
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[370px] rounded-3xl overflow-hidden z-50 animate-slide-up bg-white text-slate-900 border border-slate-200/80 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.22),0_0_0_1px_rgba(0,0,0,0.04)]"
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-92.5 rounded-3xl overflow-hidden z-50 animate-slide-up bg-white text-slate-900 border border-slate-200/80 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.22),0_0_0_1px_rgba(0,0,0,0.04)]"
                     onMouseEnter={handleProjectsMouseEnter}
                     onMouseLeave={handleProjectsMouseLeave}
                   >
                     {/* Top Executive Accent Bar */}
-                    <div className="h-[3px] w-full bg-gradient-to-r from-[#FF7900] via-[#FF9A3D] to-[#F16E00]" />
+                    <div className="h-0.75 w-full bg-linear-to-r from-[#FF7900] via-[#FF9A3D] to-[#F16E00]" />
 
                     {/* Header */}
                     <div className="px-5 pt-4 pb-3 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between">
@@ -236,7 +228,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                         </p>
                       </div>
                       <span className="text-[10px] font-bold text-slate-500 bg-white px-2.5 py-0.5 rounded-full border border-slate-200/70 shadow-2xs">
-                        4 Sectors
+                        3 Sectors
                       </span>
                     </div>
 
@@ -246,23 +238,17 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                         const Icon = item.icon;
                         const isActive = activeCategory === item.category;
                         return (
-                          <a
+                          <Link
                             key={item.name}
                             href={item.href}
                             onClick={() => handleProjectClick(item.category)}
                             className={`flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition-all duration-200 group border ${
                               isActive
-                                ? "bg-gradient-to-r from-orange-50 to-orange-50/40 border-orange-200/80 shadow-xs"
-                                : "border-transparent hover:bg-gradient-to-r hover:from-orange-50/60 hover:to-orange-50/20 hover:border-orange-200/50"
+                                ? "bg-linear-to-r from-orange-50 to-orange-50/40 border-orange-200/80 shadow-xs"
+                                : "border-transparent hover:bg-linear-to-r hover:from-orange-50/60 hover:to-orange-50/20 hover:border-orange-200/50"
                             }`}
                           >
-                            <div
-                              className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
-                                isActive
-                                  ? "bg-[#FF7900] text-white border border-[#FF7900] shadow-md shadow-orange-500/30"
-                                  : "bg-slate-50 text-slate-700 border border-slate-200/70 group-hover:bg-[#FF7900] group-hover:text-white group-hover:border-[#FF7900] group-hover:shadow-md group-hover:shadow-orange-500/25 group-hover:scale-105"
-                              }`}
-                            >
+                            <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-slate-50 text-slate-700 border border-slate-200/70 group-hover:bg-[#FF7900] group-hover:text-white group-hover:border-[#FF7900] group-hover:shadow-md group-hover:shadow-orange-500/25 group-hover:scale-105 transition-all duration-300">
                               <Icon className="w-5 h-5 stroke-[1.8]" />
                             </div>
                             <div className="flex flex-col flex-1 min-w-0">
@@ -280,22 +266,22 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                                 {item.desc}
                               </span>
                             </div>
-                            <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-[#FF7900] group-hover:translate-x-1 transition-all duration-200 flex-shrink-0" />
-                          </a>
+                            <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-[#FF7900] group-hover:translate-x-1 transition-all duration-200 shrink-0" />
+                          </Link>
                         );
                       })}
                     </div>
 
                     {/* Footer CTA */}
-                    <div className="px-5 py-3 bg-gradient-to-r from-slate-50 to-orange-50/30 border-t border-slate-100 flex items-center justify-between">
-                      <a
-                        href="/#portfolio"
-                        onClick={() => { if (onSelectCategory) onSelectCategory("All"); setIsProjectsOpen(false); }}
+                    <div className="px-5 py-3 bg-linear-to-r from-slate-50 to-orange-50/30 border-t border-slate-100 flex items-center justify-between">
+                      <Link
+                        href="/properties/residential"
+                        onClick={() => { if (onSelectCategory) onSelectCategory("Residential"); setIsProjectsOpen(false); }}
                         className="text-xs font-bold font-outfit text-[#FF7900] hover:text-[#F16E00] transition-all flex items-center gap-1.5 group/cta"
                       >
-                        <span className="group-hover/cta:underline decoration-[#FF7900]/40">Explore All Featured Projects</span>
+                        <span className="group-hover/cta:underline decoration-[#FF7900]/40">Explore Residential Featured Projects</span>
                         <ChevronRight className="w-3.5 h-3.5 group-hover/cta:translate-x-1 transition-transform" />
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 )}
@@ -329,12 +315,12 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                 {/* Dropdown Panel - Ultra-Premium Luxury Glass & Card */}
                 {isAboutOpen && (
                   <div
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[370px] rounded-3xl overflow-hidden z-50 animate-slide-up bg-white text-slate-900 border border-slate-200/80 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.22),0_0_0_1px_rgba(0,0,0,0.04)]"
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-92.5 rounded-3xl overflow-hidden z-50 animate-slide-up bg-white text-slate-900 border border-slate-200/80 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.22),0_0_0_1px_rgba(0,0,0,0.04)]"
                     onMouseEnter={handleAboutMouseEnter}
                     onMouseLeave={handleAboutMouseLeave}
                   >
                     {/* Top Executive Accent Bar */}
-                    <div className="h-[3px] w-full bg-gradient-to-r from-[#FF7900] via-[#FF9A3D] to-[#F16E00]" />
+                    <div className="h-0.75 w-full bg-linear-to-r from-[#FF7900] via-[#FF9A3D] to-[#F16E00]" />
 
                     {/* Header */}
                     <div className="px-5 pt-4 pb-3 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between">
@@ -358,9 +344,9 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                             key={item.name}
                             href={item.href}
                             onClick={() => setIsAboutOpen(false)}
-                            className="flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition-all duration-200 group border border-transparent hover:bg-gradient-to-r hover:from-orange-50/60 hover:to-orange-50/20 hover:border-orange-200/50"
+                            className="flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition-all duration-200 group border border-transparent hover:bg-linear-to-r hover:from-orange-50/60 hover:to-orange-50/20 hover:border-orange-200/50"
                           >
-                            <div className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 bg-slate-50 text-slate-700 border border-slate-200/70 group-hover:bg-[#FF7900] group-hover:text-white group-hover:border-[#FF7900] group-hover:shadow-md group-hover:shadow-orange-500/25 group-hover:scale-105 transition-all duration-300">
+                            <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-slate-50 text-slate-700 border border-slate-200/70 group-hover:bg-[#FF7900] group-hover:text-white group-hover:border-[#FF7900] group-hover:shadow-md group-hover:shadow-orange-500/25 group-hover:scale-105 transition-all duration-300">
                               <Icon className="w-5 h-5 stroke-[1.8]" />
                             </div>
                             <div className="flex flex-col flex-1 min-w-0">
@@ -378,14 +364,14 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                                 {item.desc}
                               </span>
                             </div>
-                            <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-[#FF7900] group-hover:translate-x-1 transition-all duration-200 flex-shrink-0" />
+                            <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-[#FF7900] group-hover:translate-x-1 transition-all duration-200 shrink-0" />
                           </Link>
                         );
                       })}
                     </div>
 
                     {/* Footer CTA */}
-                    <div className="px-5 py-3 bg-gradient-to-r from-slate-50 to-orange-50/30 border-t border-slate-100 flex items-center justify-between">
+                    <div className="px-5 py-3 bg-linear-to-r from-slate-50 to-orange-50/30 border-t border-slate-100 flex items-center justify-between">
                       <Link
                         href="/about"
                         onClick={() => setIsAboutOpen(false)}
@@ -495,7 +481,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
               />
               <div>
                 <div className="text-sm font-extrabold text-white font-outfit">DS GROUP</div>
-                <div className="text-[9px] tracking-[0.2em] uppercase text-[var(--champagne)]">OF COMPANIES</div>
+                <div className="text-[9px] tracking-[0.2em] uppercase text-(--champagne)">OF COMPANIES</div>
               </div>
             </div>
             <button
@@ -550,7 +536,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                       const Icon = item.icon;
                       const isActive = activeCategory === item.category;
                       return (
-                        <a
+                        <Link
                           key={item.name}
                           href={item.href}
                           onClick={() => handleProjectClick(item.category)}
@@ -562,16 +548,16 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                         >
                           <Icon className="w-3.5 h-3.5 opacity-60" />
                           <span className="font-medium">{item.name}</span>
-                        </a>
+                        </Link>
                       );
                     })}
-                    <a
-                      href="/#portfolio"
-                      onClick={() => { if (onSelectCategory) onSelectCategory("All"); setIsMobileMenuOpen(false); }}
-                      className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-bold text-[var(--champagne)] opacity-80"
+                    <Link
+                      href="/properties/residential"
+                      onClick={() => { if (onSelectCategory) onSelectCategory("Residential"); setIsMobileMenuOpen(false); }}
+                      className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-bold text-(--champagne) opacity-80"
                     >
                       View All →
-                    </a>
+                    </Link>
                   </div>
                 )}
               </div>
@@ -614,7 +600,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                           key={item.name}
                           href={item.href}
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-sm text-slate-300 hover:text-[var(--champagne)]"
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-sm text-slate-300 hover:text-(--champagne)"
                         >
                           <Icon className="w-3.5 h-3.5 opacity-60" />
                           <span className="font-medium">{item.name}</span>
@@ -624,7 +610,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                     <Link
                       href="/about"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-bold text-[var(--champagne)] opacity-80"
+                      className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-bold text-(--champagne) opacity-80"
                     >
                       View Complete Profile →
                     </Link>
@@ -688,7 +674,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                 href={`tel:${siteConfig.contact.phonePrimary.replace(/\s+/g, "")}`}
                 className="flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-medium transition-colors"
               >
-                <PhoneCall className="w-4 h-4 text-[var(--champagne)]" />
+                <PhoneCall className="w-4 h-4 text-(--champagne)" />
                 <span>Call: {siteConfig.contact.phonePrimary}</span>
               </a>
             </div>

@@ -126,12 +126,12 @@ export default function InventoriesClient({
       }}
     >
       {/* Background Decorative Glows */}
-      <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-[#FF7900]/[0.05] rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-[#FF7900]/[0.04] rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-20 right-0 w-125 h-125 bg-[#FF7900]/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-0 w-125 h-125 bg-[#FF7900]/4 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <Navbar />
 
-      <main className="flex-grow pt-28 pb-20 relative z-10">
+      <main className="grow pt-28 pb-20 relative z-10">
         {/* Breadcrumb Bar */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
           <Breadcrumbs items={breadcrumbItems} theme="light" />
@@ -351,7 +351,7 @@ export default function InventoriesClient({
                     className="group bg-white rounded-3xl border border-slate-100 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col overflow-hidden"
                   >
                     {/* Card Media Header */}
-                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-950 flex items-center justify-center">
+                    <div className="relative aspect-16/10 overflow-hidden bg-slate-950 flex items-center justify-center">
                       {/* Ambient Blurred Backdrop for non-16:10 or small images */}
                       <img
                         src={thumbnail}
@@ -367,7 +367,7 @@ export default function InventoriesClient({
                         className="relative z-1 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/35 pointer-events-none z-2" />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/15 to-black/35 pointer-events-none z-2" />
 
                       {/* Top Badges */}
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">

@@ -4,7 +4,6 @@
 import { headers } from "next/headers";
 import HomeClient from "@/components/HomeClient";
 import { siteConfig as staticConfig } from "@/data/siteConfig";
-import { propertiesData as staticProps } from "@/data/propertiesData";
 import { faqData } from "@/components/FAQSection";
 import JsonLd from "@/components/seo/JsonLd";
 import {
@@ -73,35 +72,10 @@ async function fetchSiteConfig() {
   }
 }
 
-async function fetchProperties() {
-  try {
-    const headersList = await headers();
-    const host = headersList.get("host") || "localhost:3000";
-    const protocol = process.env.NODE_ENV === "production" ? "https" : "http";
-    const baseUrl = `${protocol}://${host}`;
-
-    const res = await fetch(`${baseUrl}/api/admin/properties`, {
-      cache: "no-store",
-    });
-    if (!res.ok) return staticProps;
-    const contentType = res.headers?.get("content-type") || "";
-    if (!contentType.includes("application/json")) return staticProps;
-
-    const data = await res.json();
-    if (data?.success && data?.data) return data.data;
-    return staticProps;
-  } catch {
-    return staticProps;
-  }
-}
-
 // ─── Page Component ───────────────────────────────────────────────────────────
 
 export default async function Home() {
-  const [siteConfigData, propertiesData] = await Promise.all([
-    fetchSiteConfig(),
-    fetchProperties(),
-  ]);
+  const siteConfigData = await fetchSiteConfig();
 
   return (
     <>
@@ -119,7 +93,6 @@ export default async function Home() {
       {/* ─── Client Application Shell ─────────────────────────────────────── */}
       <HomeClient
         siteConfigData={siteConfigData}
-        propertiesData={propertiesData}
       />
     </>
   );

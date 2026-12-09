@@ -93,7 +93,7 @@ export default function PropertyCard({ property, onViewDetails }) {
       </div>
 
       {/* ─── Content ─── */}
-      <div className="p-5 sm:p-6 flex flex-col flex-grow bg-white">
+      <div className="p-5 sm:p-6 flex flex-col grow bg-white">
         {/* Property Title */}
         <h3
           className="text-base sm:text-lg font-bold line-clamp-1 transition-colors duration-200 text-[#111827] group-hover:text-[#FF7900]"
@@ -109,7 +109,7 @@ export default function PropertyCard({ property, onViewDetails }) {
         </div>
 
         {/* Short description */}
-        <p className="mt-3 text-sm text-[#6B7280] leading-relaxed line-clamp-2 font-normal flex-grow">
+        <p className="mt-3 text-sm text-[#6B7280] leading-relaxed line-clamp-2 font-normal grow">
           {property.shortDescription}
         </p>
 
@@ -127,7 +127,7 @@ export default function PropertyCard({ property, onViewDetails }) {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href={whatsappUrl}
               target="_blank"

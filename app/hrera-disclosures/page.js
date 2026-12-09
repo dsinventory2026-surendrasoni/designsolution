@@ -46,7 +46,7 @@ export default function HreraDisclosuresPage() {
     >
       <Navbar />
 
-      <main className="flex-grow pt-28 pb-20 relative z-10">
+      <main className="grow pt-28 pb-20 relative z-10">
         <JsonLd schema={[breadcrumbSchema].filter(Boolean)} />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">

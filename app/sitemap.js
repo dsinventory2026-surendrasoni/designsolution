@@ -6,7 +6,7 @@
  * - Excludes admin, API, auth, draft content, and URL hash anchors
  * - Includes /blog and all published dynamic /blog/[slug]
  * - Includes /valuable-properties and all published dynamic /valuable-properties/[slug]
- * - Discovers and includes category/listing pages if created (/residential, /commercial, /plots, /construction)
+ * - Includes residential, commercial, and new-launch project category pages
  * - Prevents duplicate URLs
  * - Uses accurate lastModified dates based on file mtime or entity timestamps (no fake 'today' signals)
  * - Configured with ISR (revalidate = 60) for automatic inclusion of newly published items
@@ -206,7 +206,10 @@ export default async function sitemap() {
       route === "/residential" ||
       route === "/commercial" ||
       route === "/plots" ||
-      route === "/construction"
+      route === "/construction" ||
+      route === "/properties/residential" ||
+      route === "/properties/commercial" ||
+      route === "/properties/new-launches"
     ) {
       addEntry({
         url: `${SITE_URL}${route}`,
@@ -235,6 +238,9 @@ export default async function sitemap() {
     { url: `${SITE_URL}/enquire`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/blog`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/valuable-properties`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/properties/residential`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/properties/commercial`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/properties/new-launches`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/inventories`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/reviews`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/prelaunch`, changeFrequency: "weekly", priority: 0.85 },

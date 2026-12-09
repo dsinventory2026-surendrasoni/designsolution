@@ -41,14 +41,14 @@ export default function Hero({ onFilterSearch, onOpenContactModal, heroData, sit
       </video>
 
       {/* ─── Subtle Legibility Gradient Overlay for Text ─── */}
-      <div className="absolute inset-0 bg-black/40 pointer-events-none z-[1]" />
+      <div className="absolute inset-0 bg-black/40 pointer-events-none z-1" />
 
       {/* ─── Premium Text Content (Placed over video via relative z-index) ─── */}
       <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center mt-28 md:mt-40">
 
         {/* Eyebrow Badge */}
-        <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-[rgba(255,121,0,0.35)] bg-[rgba(17,24,39,0.65)] text-xs font-semibold uppercase tracking-[0.25em] text-[var(--champagne)] mb-5 shadow-2xl backdrop-blur-md">
-          <Sparkles className="w-3.5 h-3.5 text-[var(--champagne)] animate-pulse" />
+        <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-[rgba(255,121,0,0.35)] bg-[rgba(17,24,39,0.65)] text-xs font-semibold uppercase tracking-[0.25em] text-(--champagne) mb-5 shadow-2xl backdrop-blur-md">
+          <Sparkles className="w-3.5 h-3.5 text-(--champagne) animate-pulse" />
           <span>{heroData?.eyebrowBadge || "DS GROUP OF COMPANIES — GURGAON"}</span>
         </div>
 
@@ -81,7 +81,7 @@ export default function Hero({ onFilterSearch, onOpenContactModal, heroData, sit
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-7 py-4 rounded-xl text-xs font-bold tracking-widest uppercase text-white border border-white/25 bg-white/10 hover:bg-white/20 transition-all duration-300 backdrop-blur-md flex items-center justify-center gap-3 shadow-lg"
           >
-            <PhoneCall className="w-4 h-4 text-[var(--champagne)]" />
+            <PhoneCall className="w-4 h-4 text-(--champagne)" />
             <span>{heroData?.secondaryBtnText || "Contact Our Experts"}</span>
           </a>
         </div>
@@ -96,7 +96,7 @@ export default function Hero({ onFilterSearch, onOpenContactModal, heroData, sit
             <Fragment key={badge.label || idx}>
               {idx > 0 && <div className="hidden sm:block w-1 h-1 rounded-full bg-slate-500" />}
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[var(--champagne)]" />
+                <ShieldCheck className="w-4 h-4 text-(--champagne)" />
                 <span>{badge.label}</span>
               </div>
             </Fragment>

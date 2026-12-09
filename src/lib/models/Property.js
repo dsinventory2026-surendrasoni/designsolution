@@ -20,7 +20,7 @@ const PropertySchema = new mongoose.Schema(
     title: { type: String, required: true },
     category: {
       type: String,
-      enum: ["Residential", "Commercial", "Plots", "Construction", "New Launches"],
+      enum: ["Residential", "Commercial", "New Launches"],
       required: true,
     },
     type: { type: String, default: "Flat" },

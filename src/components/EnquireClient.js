@@ -77,7 +77,7 @@ export default function EnquireClient() {
       {/* Sticky Header Navbar */}
       <Navbar siteConfig={siteConfig} />
 
-      <main className="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <main className="grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Back Link */}
         <div className="mb-6">
           <Link
@@ -250,7 +250,7 @@ export default function EnquireClient() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#4B5563] mb-2">
+                    <label className="flex text-xs font-bold uppercase tracking-wider text-[#FF7900] mb-2 items-center justify-between">
                       Property Category / Interest
                     </label>
                     <select

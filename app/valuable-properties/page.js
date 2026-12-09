@@ -141,8 +141,8 @@ export default async function ValuablePropertiesPage() {
       }}
     >
       {/* Subtle Warm Orange Glow Highlights */}
-      <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-[#FF7900]/[0.05] rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-[#FF7900]/[0.04] rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-20 right-0 w-125 h-125 bg-[#FF7900]/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-0 w-125 h-125 bg-[#FF7900]/4 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <Navbar />
       <JsonLd schema={[breadcrumbSchema].filter(Boolean)} />
@@ -182,7 +182,7 @@ export default async function ValuablePropertiesPage() {
                 className="rounded-3xl overflow-hidden bg-white border border-[#E5E7EB] hover:border-[#FF7900]/50 transition-all group shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col"
               >
                 {/* Image */}
-                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 relative">
+                <div className="aspect-16/10 w-full overflow-hidden bg-slate-100 relative">
                   {property.thumbnail ? (
                     <img
                       src={property.thumbnail}
@@ -211,7 +211,7 @@ export default async function ValuablePropertiesPage() {
                   <div>
                     {/* Location */}
                     <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
-                      <MapPin className="w-3.5 h-3.5 text-[#FF7900] flex-shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#FF7900] shrink-0" />
                       <span className="truncate">{property.location}</span>
                     </div>
 

@@ -2,11 +2,8 @@
 // Powers Header category navigation, Hero live search, Portfolio filtering, and Dynamic Property Details view.
 
 export const propertyCategories = [
-  "All",
   "Residential",
   "Commercial",
-  "Plots",
-  "Construction",
   "New Launches"
 ];
 
@@ -170,7 +167,7 @@ export const propertiesData = [
   {
     id: "ds-plt-401",
     title: "DS Grand Enclave - Gated Residential Plot",
-    category: "Plots",
+    category: "Residential",
     type: "Plot",
     location: "Sector 85, Expressway Link Road",
     size: "1000 sq. ft.",
@@ -204,7 +201,7 @@ export const propertiesData = [
   {
     id: "ds-con-501",
     title: "DS Imperial Estate - Turnkey Villa Construction",
-    category: "Construction",
+    category: "Residential",
     type: "Construction",
     location: "Sector 85, Prime Township",
     size: "1500 sq. ft.",
@@ -274,7 +271,7 @@ export const propertiesData = [
   {
     id: "ds-plt-402",
     title: "DS Heritage Meadows - 800 sq. ft. Plot",
-    category: "Plots",
+    category: "Residential",
     type: "Plot",
     location: "Sector 85, West Boulevard",
     size: "800 sq. ft.",

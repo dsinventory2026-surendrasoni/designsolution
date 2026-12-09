@@ -1,24 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { siteConfig as staticSiteConfig } from "@/data/siteConfig";
 import { propertyCategories as staticPropertyCategories } from "@/data/propertiesData";
 import { Building, MapPin, PhoneCall, Mail, MessageSquare, ArrowUp, Sparkles } from "lucide-react";
 
-export default function Footer({ onSelectCategory, onOpenContactModal, siteConfig: propSiteConfig, propertiesData: propPropertiesData }) {
+export default function Footer({ onOpenContactModal, siteConfig: propSiteConfig }) {
   const siteConfig = propSiteConfig || staticSiteConfig;
-  // Derive unique categories from propertiesData if available, else use static
-  const propertyCategories = propPropertiesData
-    ? ["All", ...Array.from(new Set(propPropertiesData.map((p) => p.category)))]
-    : staticPropertyCategories;
+  const propertyCategories = staticPropertyCategories;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleCategoryClick = (cat) => {
-    if (onSelectCategory) {
-      onSelectCategory(cat);
-    }
   };
 
   return (
@@ -31,7 +23,7 @@ export default function Footer({ onSelectCategory, onOpenContactModal, siteConfi
           {/* Col 1: Brand Summary (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-600 via-orange-500 to-orange-400 flex items-center justify-center text-white shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-linear-to-tr from-orange-600 via-orange-500 to-orange-400 flex items-center justify-center text-white shadow-lg">
                 <Building className="w-6 h-6 stroke-[2.2]" />
               </div>
               <div className="flex flex-col">
@@ -108,14 +100,13 @@ export default function Footer({ onSelectCategory, onOpenContactModal, siteConfi
               </li>
               {propertyCategories.filter(c => c !== "All").map((cat) => (
                 <li key={cat}>
-                  <a
-                    href="/#portfolio"
-                    onClick={() => handleCategoryClick(cat)}
+                  <Link
+                    href={`/properties/${cat.toLowerCase().replace(/\s+/g, "-")}`}
                     className="hover:text-orange-400 transition-colors flex items-center gap-1.5"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                     <span>{cat} Properties Gurgaon</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
