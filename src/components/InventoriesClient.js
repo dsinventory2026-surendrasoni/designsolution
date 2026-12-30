@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useCallback } from "react";
 import Link from "next/link";
 import {
   Home, Building2, MapPin, BedDouble, Bath, Car, Maximize2,
@@ -23,16 +23,22 @@ export default function InventoriesClient({
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedPropertyType, setSelectedPropertyType] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [prevInitialSaleType, setPrevInitialSaleType] = useState(initialSaleType);
+  const [prevInitialCategory, setPrevInitialCategory] = useState(initialCategory);
 
-  // Keep state synced if URL parameters change
-  useEffect(() => {
+  // Keep state synced if URL parameters change via server navigation
+  if (initialSaleType !== prevInitialSaleType) {
+    setPrevInitialSaleType(initialSaleType);
     if (initialSaleType && initialSaleType !== "All") {
       setSelectedSaleType(initialSaleType);
     }
+  }
+  if (initialCategory !== prevInitialCategory) {
+    setPrevInitialCategory(initialCategory);
     if (initialCategory && initialCategory !== "All") {
       setSelectedCategory(initialCategory);
     }
-  }, [initialSaleType, initialCategory]);
+  }
 
   // Handle Sale Type switch and update URL seamlessly
   const handleSaleTypeChange = useCallback((type) => {

@@ -57,16 +57,16 @@ export default function Footer({ onOpenContactModal, siteConfig: propSiteConfig 
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Explore</h4>
             <ul className="space-y-2 text-xs font-medium">
-              <li><a href="/#hero" className="hover:text-orange-400 transition-colors">Home</a></li>
-              <li><a href="/inventories" className="hover:text-orange-400 transition-colors">Inventories</a></li>
-              <li><a href="/valuable-properties" className="hover:text-orange-400 transition-colors">Valuable Properties</a></li>
-              <li><a href="/#portfolio" className="hover:text-orange-400 transition-colors">Featured Projects</a></li>
-              <li><a href="/#services" className="hover:text-orange-400 transition-colors">Our Services</a></li>
-              <li><a href="/blog" className="hover:text-orange-400 transition-colors">Research &amp; Blog</a></li>
-              <li><a href="/reviews" className="hover:text-orange-400 transition-colors">Client Reviews</a></li>
-              <li><a href="/about" className="hover:text-orange-400 transition-colors">About DS Group</a></li>
-              <li><a href="/about/team" className="hover:text-orange-400 transition-colors">Our Team</a></li>
-              <li><a href="/enquire" className="hover:text-orange-400 transition-colors">Enquire Now</a></li>
+              <li><Link href="/#hero" className="hover:text-orange-400 transition-colors">Home</Link></li>
+              <li><Link href="/inventories" className="hover:text-orange-400 transition-colors">Inventories</Link></li>
+              <li><Link href="/valuable-properties" className="hover:text-orange-400 transition-colors">Valuable Properties</Link></li>
+              <li><Link href="/#portfolio" className="hover:text-orange-400 transition-colors">Featured Projects</Link></li>
+              <li><Link href="/#services" className="hover:text-orange-400 transition-colors">Our Services</Link></li>
+              <li><Link href="/blog" className="hover:text-orange-400 transition-colors">Research &amp; Blog</Link></li>
+              <li><Link href="/reviews" className="hover:text-orange-400 transition-colors">Client Reviews</Link></li>
+              <li><Link href="/about" className="hover:text-orange-400 transition-colors">About DS Group</Link></li>
+              <li><Link href="/about/team" className="hover:text-orange-400 transition-colors">Our Team</Link></li>
+              <li><Link href="/enquire" className="hover:text-orange-400 transition-colors">Enquire Now</Link></li>
             </ul>
           </div>
 
@@ -75,28 +75,28 @@ export default function Footer({ onOpenContactModal, siteConfig: propSiteConfig 
             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Top Projects & Guides</h4>
             <ul className="space-y-2 text-xs font-medium">
               <li>
-                <a href="/blog/top-residential-commercial-investment-locations-in-new-gurgaon-sector-80-104" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
+                <Link href="/blog/top-residential-commercial-investment-locations-in-new-gurgaon-sector-80-104" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
                   <span>New Gurgaon Investment Guide</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/blog/2-bhk-and-3-bhk-flats-in-sector-85-gurgaon-godrej-air-ss-the-leaf-ss-linden-pyramid-heights-more" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
+                <Link href="/blog/2-bhk-and-3-bhk-flats-in-sector-85-gurgaon-godrej-air-ss-the-leaf-ss-linden-pyramid-heights-more" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
                   <span>Sector 85 Luxury Flats Guide</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/blog/vatika-horizon-82-sector-82a-gurgaon-premium-residential-plots-investment-opportunity" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
+                <Link href="/blog/vatika-horizon-82-sector-82a-gurgaon-premium-residential-plots-investment-opportunity" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
                   <span>Vatika Horizon 82 Plots</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/blog/best-sectors-to-invest-in-gurgaon-in-2026" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
+                <Link href="/blog/best-sectors-to-invest-in-gurgaon-in-2026" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
                   <span>Top Gurgaon Sectors 2026</span>
-                </a>
+                </Link>
               </li>
               {propertyCategories.filter(c => c !== "All").map((cat) => (
                 <li key={cat}>

@@ -139,7 +139,7 @@ export default function ValuablePropertyPopup() {
 
                 {property.shortDescription && (
                   <p className="text-[11px] text-slate-400 line-clamp-1 italic mt-0.5 hidden sm:block">
-                    "{property.shortDescription}"
+                    &ldquo;{property.shortDescription}&rdquo;
                   </p>
                 )}
 

@@ -834,7 +834,7 @@ export default function PrelaunchClient({ siteConfig: propSiteConfig }) {
                 <div className="text-2xl font-black text-orange-400 font-outfit">01</div>
                 <h3 className="text-lg font-bold text-white font-outfit">Sector 90, Gurugram</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Prime positioning in Gurugram's rapidly expanding residential and corporate micro-market.
+                  Prime positioning in Gurugram&apos;s rapidly expanding residential and corporate micro-market.
                 </p>
               </div>
 

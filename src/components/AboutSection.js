@@ -56,7 +56,7 @@ export default function AboutSection({ siteConfig: propSiteConfig }) {
                 Pioneering Urban Skylines in Sector 85
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Founded with a resolute commitment to engineering precision and design integrity, DS Group of Companies has grown into one of the region's premier real estate developers. We specialize in transforming raw land into thriving, sustainable communities and state-of-the-art business hubs.
+                Founded with a resolute commitment to engineering precision and design integrity, DS Group of Companies has grown into one of the region&apos;s premier real estate developers. We specialize in transforming raw land into thriving, sustainable communities and state-of-the-art business hubs.
               </p>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Every project executed under our banner undergoes rigorous quality audits, structural strength testing, environmental clearances, and 100% legal title verifications prior to handover.
@@ -140,7 +140,7 @@ export default function AboutSection({ siteConfig: propSiteConfig }) {
 
               {/* Founder Quote */}
               <blockquote className="text-xs sm:text-sm text-slate-200 italic leading-relaxed border-l-2 border-orange-400 pl-4 py-1 relative z-10">
-                "{owner.quote}"
+                &ldquo;{owner.quote}&rdquo;
               </blockquote>
 
               {/* Founder Bio snippet */}

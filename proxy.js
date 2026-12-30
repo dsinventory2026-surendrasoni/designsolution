@@ -23,7 +23,7 @@ export function proxy(request) {
         throw new Error("Invalid token");
       }
       // Decode payload to check expiry
-      const payload = JSON.parse(Buffer.from(parts[1], "base64").toString());
+      const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
       if (payload.exp && payload.exp * 1000 < Date.now()) {
         throw new Error("Token expired");
       }

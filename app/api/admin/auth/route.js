@@ -19,25 +19,33 @@ export async function POST(request) {
       );
     }
 
-    if (email !== adminEmail || password !== adminPassword) {
+    const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+    const normalizedAdminEmail = adminEmail.trim().toLowerCase();
+
+    if (normalizedEmail !== normalizedAdminEmail || password !== adminPassword) {
       return NextResponse.json(
         { success: false, message: "Invalid email or password" },
         { status: 401 }
       );
     }
 
-    const token = createToken({ email, role: "admin" });
+    const token = createToken({ email: adminEmail.trim(), role: "admin" });
 
     const response = NextResponse.json({
       success: true,
       message: "Login successful",
     });
 
-    // Set httpOnly cookie
+    // Set httpOnly cookie (only mark Secure when request actually arrived over HTTPS)
+    const forwardedProto = request.headers.get("x-forwarded-proto");
+    const isHttps = forwardedProto
+      ? forwardedProto.split(",")[0].trim() === "https"
+      : request.nextUrl?.protocol === "https:";
+
     response.cookies.set("admin_token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      secure: isHttps,
+      sameSite: "lax",
       maxAge: 60 * 60 * 24, // 24 hours
       path: "/",
     });

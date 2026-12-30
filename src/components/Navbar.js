@@ -245,7 +245,7 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
           <div className="flex items-center justify-between w-full gap-2">
 
             {/* FAR LEFT: Official DS Group Logo */}
-            <a
+            <Link
               href="/#hero"
               className="flex items-center gap-1.5 sm:gap-3 group focus:outline-none shrink-0"
               onClick={() => setIsMobileMenuOpen(false)}
@@ -263,18 +263,18 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
                   OF COMPANIES
                 </span>
               </div>
-            </a>
+            </Link>
 
             {/* CENTER: Navigation Links */}
             <nav className="hidden lg:flex items-center justify-center flex-1 mx-4 xl:mx-8 gap-0.5 xl:gap-1.5">
 
               {/* 1. Home Link (Always First) */}
-              <a
+              <Link
                 href="/#hero"
                 className="relative px-2.5 py-2 text-xs font-semibold transition-all duration-200 group whitespace-nowrap text-slate-200 hover:text-white"
               >
                 <span className="relative z-10">Home</span>
-              </a>
+              </Link>
 
               {/* 2. Projects Dropdown (Enhanced Luxury White Background) */}
               <div
@@ -595,14 +595,14 @@ export default function Navbar({ activeCategory, onSelectCategory, onOpenContact
             <div className="flex flex-col gap-1">
 
               {/* 1. Mobile Home Link */}
-              <a
+              <Link
                 href="/#hero"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-200 text-sm font-medium text-slate-200 hover:text-white hover:bg-white/5"
               >
                 <span>Home</span>
                 <ChevronRight className="w-4 h-4 opacity-40" />
-              </a>
+              </Link>
 
               {/* 2. Mobile Projects Accordion */}
               <div>

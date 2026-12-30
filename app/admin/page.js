@@ -4,11 +4,10 @@
 // (Next.js App Router does not allow metadata exports from "use client" pages)
 
 import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Building2, Lock, Mail, Eye, EyeOff, Shield, AlertCircle } from "lucide-react";
 
 function AdminLoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -29,14 +28,14 @@ function AdminLoginForm() {
         body: JSON.stringify({ email, password }),
       });
       const contentType = res.headers?.get("content-type") || "";
-      if (!res.ok || !contentType.includes("application/json")) {
+      if (!contentType.includes("application/json")) {
         setError("Server error or invalid response. Please try again.");
         return;
       }
       const data = await res.json();
 
-      if (data?.success) {
-        router.push("/admin/dashboard");
+      if (res.ok && data?.success) {
+        window.location.assign("/admin/dashboard");
       } else {
         setError(data?.message || "Invalid credentials");
       }
